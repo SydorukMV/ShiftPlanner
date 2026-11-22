@@ -227,7 +227,14 @@ public partial class EmployeesViewModel : ViewModelBase
 
         try
         {
-            foreach (var period in await _service.GetUnavailabilitiesAsync(employee.Id))
+            var periods = await _service.GetUnavailabilitiesAsync(employee.Id);
+            if (SelectedEmployee?.Id != employee.Id)
+            {
+                return;
+            }
+
+            Unavailabilities.Clear();
+            foreach (var period in periods)
             {
                 Unavailabilities.Add(period);
             }

@@ -157,7 +157,14 @@ public partial class ShiftsViewModel : ViewModelBase
 
         try
         {
-            foreach (var assignment in await _service.GetAssignmentsAsync(shift.Id))
+            var assignments = await _service.GetAssignmentsAsync(shift.Id);
+            if (SelectedShift?.Id != shift.Id)
+            {
+                return;
+            }
+
+            Assignments.Clear();
+            foreach (var assignment in assignments)
             {
                 Assignments.Add(assignment);
             }
