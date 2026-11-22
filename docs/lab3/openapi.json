@@ -1,0 +1,3003 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Shift Planner API",
+    "description": "Web API СЃРёСЃС‚РµРјРё РїР»Р°РЅСѓРІР°РЅРЅСЏ СЂРѕР±РѕС‡РёС… Р·РјС–РЅ (РІР°СЂС–Р°РЅС‚ 31)",
+    "contact": {
+      "name": "РљР°С„РµРґСЂР° РџР—",
+      "url": "https://pz.lpnu.ua"
+    },
+    "license": {
+      "name": "MIT"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5080/"
+    }
+  ],
+  "paths": {
+    "/api/v1/employees": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” СЃС‚РѕСЂС–РЅРєСѓ СЃРїРёСЃРєСѓ РїСЂР°С†С–РІРЅРёРєС–РІ.",
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "name": "RoleId",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IsActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "SortBy",
+            "in": "query",
+            "schema": {
+              "pattern": "^(fullName|personnelNumber|hourlyRate)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "maximum": 100000,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "pattern": "^(asc|desc)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РЎС‚РѕСЂС–РЅРєСѓ СЃРїРёСЃРєСѓ СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfEmployeeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РќРµРєРѕСЂРµРєС‚РЅС– РїР°СЂР°РјРµС‚СЂРё Р·Р°РїРёС‚Сѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "РЎС‚РІРѕСЂСЋС” РїСЂР°С†С–РІРЅРёРєР°.",
+        "requestBody": {
+          "description": "Р”Р°РЅС– РЅРѕРІРѕРіРѕ РїСЂР°С†С–РІРЅРёРєР°.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEmployeeDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEmployeeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° СЃС‚РІРѕСЂРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "РўР°Р±РµР»СЊРЅРёР№ РЅРѕРјРµСЂ Р°Р±Рѕ email СѓР¶Рµ РІРёРєРѕСЂРёСЃС‚РѕРІСѓС”С‚СЊСЃСЏ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РЈРєР°Р·Р°РЅР° СЂРѕР»СЊ РЅРµ С–СЃРЅСѓС”.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/employees/{id}": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РїСЂР°С†С–РІРЅРёРєР° Р·Р° С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂРѕРј.",
+        "operationId": "GetEmployee",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїСЂР°С†С–РІРЅРёРєР°.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "РџРѕРІРЅС–СЃС‚СЋ РѕРЅРѕРІР»СЋС” РґР°РЅС– РїСЂР°С†С–РІРЅРёРєР°.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїСЂР°С†С–РІРЅРёРєР°.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "РќРѕРІС– РґР°РЅС– РїСЂР°С†С–РІРЅРёРєР°.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEmployeeDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEmployeeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Р”Р°РЅС– РѕРЅРѕРІР»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email СѓР¶Рµ РІРёРєРѕСЂРёСЃС‚РѕРІСѓС”С‚СЊСЃСЏ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РЈРєР°Р·Р°РЅР° СЂРѕР»СЊ РЅРµ С–СЃРЅСѓС”.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "Р’РёРґР°Р»СЏС” РїСЂР°С†С–РІРЅРёРєР° Р±РµР· РїСЂРёР·РЅР°С‡РµРЅСЊ РЅР° Р·РјС–РЅРё.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїСЂР°С†С–РІРЅРёРєР°.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РІРёРґР°Р»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "404": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "РџСЂР°С†С–РІРЅРёРє РјР°С” РїСЂРёР·РЅР°С‡РµРЅРЅСЏ РЅР° Р·РјС–РЅРё.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/schedule": {
+      "get": {
+        "tags": [
+          "Me"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РІР»Р°СЃРЅРёР№ РіСЂР°С„С–Рє РїСЂР°С†С–РІРЅРёРєР°.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "РџРѕС‡Р°С‚РѕРє РїРµСЂС–РѕРґСѓ; Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј РїРѕРЅРµРґС–Р»РѕРє РїРѕС‚РѕС‡РЅРѕРіРѕ С‚РёР¶РЅСЏ.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "РљС–РЅРµС†СЊ РїРµСЂС–РѕРґСѓ; Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј С‡РµСЂРµР· 14 РґРЅС–РІ РІС–Рґ РїРѕС‡Р°С‚РєСѓ.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РћР±Р»С–РєРѕРІРёР№ Р·Р°РїРёСЃ РЅРµ РїРѕРІ'СЏР·Р°РЅРёР№ С–Р· РїСЂР°С†С–РІРЅРёРєРѕРј.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р“СЂР°С„С–Рє СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScheduleItemDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РљС–РЅРµС†СЊ РїРµСЂС–РѕРґСѓ СЂР°РЅС–С€Рµ Р·Р° РїРѕС‡Р°С‚РѕРє.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reference/work-zones": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РґРѕРІС–РґРЅРёРє СЂРѕР±РѕС‡РёС… Р·РѕРЅ.",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р”РѕРІС–РґРЅРёРє СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WorkZoneDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reference/shift-types": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РґРѕРІС–РґРЅРёРє С‚РёРїС–РІ Р·РјС–РЅ.",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р”РѕРІС–РґРЅРёРє СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftTypeDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reference/roles": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РґРѕРІС–РґРЅРёРє СЂРѕР»РµР№ РїСЂР°С†С–РІРЅРёРєС–РІ.",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р”РѕРІС–РґРЅРёРє СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoleDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts": {
+      "get": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” СЃС‚РѕСЂС–РЅРєСѓ Р·РјС–РЅ РіСЂР°С„С–РєР°.",
+        "parameters": [
+          {
+            "name": "ZoneId",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ShiftStatus"
+            }
+          },
+          {
+            "name": "OnlyUnderstaffed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "SortBy",
+            "in": "query",
+            "schema": {
+              "pattern": "^(startsAt|zone|requiredEmployees)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "maximum": 100000,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "pattern": "^(asc|desc)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РЎС‚РѕСЂС–РЅРєСѓ Р·РјС–РЅ СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfShiftDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РќРµРєРѕСЂРµРєС‚РЅС– РїР°СЂР°РјРµС‚СЂРё Р·Р°РїРёС‚Сѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "РЎС‚РІРѕСЂСЋС” Р·РјС–РЅСѓ РІ РіСЂР°С„С–РєСѓ.",
+        "requestBody": {
+          "description": "Р—РѕРЅР°, С‚РёРї, С‡Р°СЃ РїРѕС‡Р°С‚РєСѓ, РїРѕС‚СЂС–Р±РЅР° РєС–Р»СЊРєС–СЃС‚СЊ РїСЂР°С†С–РІРЅРёРєС–РІ С– СЃС‚Р°С‚СѓСЃ.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShiftDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShiftDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Р—РјС–РЅСѓ СЃС‚РІРѕСЂРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftDetailsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РќРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "РЈ Р·РѕРЅС– РІР¶Рµ С” Р·РјС–РЅР° Р· С‚Р°РєРёРј С‡Р°СЃРѕРј РїРѕС‡Р°С‚РєСѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Р—РѕРЅР° Р°Р±Рѕ С‚РёРї Р·РјС–РЅРё РЅРµ С–СЃРЅСѓС”.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts/{id}": {
+      "get": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” Р·РјС–РЅСѓ СЂР°Р·РѕРј С–Р· РїСЂРёР·РЅР°С‡РµРЅРёРјРё РїСЂР°С†С–РІРЅРёРєР°РјРё.",
+        "operationId": "GetShift",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·РјС–РЅРё.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р—РјС–РЅСѓ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—РјС–РЅСѓ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "РџРѕРІРЅС–СЃС‚СЋ РѕРЅРѕРІР»СЋС” Р·РјС–РЅСѓ Р· РїРµСЂРµРІС–СЂРєРѕСЋ РІРµСЂСЃС–С— Р·Р°РїРёСЃСѓ.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·РјС–РЅРё.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "РќРѕРІС– РґР°РЅС– Р·РјС–РЅРё С‚Р° Version, РѕС‚СЂРёРјР°РЅР° РїС–Рґ С‡Р°СЃ С‡РёС‚Р°РЅРЅСЏ.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShiftDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShiftDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Р—РјС–РЅСѓ РѕРЅРѕРІР»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РќРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—РјС–РЅСѓ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Р—РјС–РЅСѓ РІР¶Рµ Р·РјС–РЅРёРІ С–РЅС€РёР№ РєРѕСЂРёСЃС‚СѓРІР°С‡ Р°Р±Рѕ СЃР»РѕС‚ Р·Р°Р№РЅСЏС‚РёР№.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РџРѕСЂСѓС€РµРЅРѕ Р±С–Р·РЅРµСЃ-РїСЂР°РІРёР»Рѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "Р’РёРґР°Р»СЏС” Р·РјС–РЅСѓ СЂР°Р·РѕРј С–Р· РїСЂРёР·РЅР°С‡РµРЅРЅСЏРјРё.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·РјС–РЅРё.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Р—РјС–РЅСѓ РІРёРґР°Р»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "403": {
+            "description": "РќРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—РјС–РЅСѓ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Р—РјС–РЅР° РІРёРєРѕСЂРёСЃС‚РѕРІСѓС”С‚СЊСЃСЏ РІ Р·Р°РїРёС‚С– РЅР° РѕР±РјС–РЅ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts/{id}/assignments": {
+      "post": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "РџСЂРёР·РЅР°С‡Р°С” РїСЂР°С†С–РІРЅРёРєР° РЅР° Р·РјС–РЅСѓ Р· РїРµСЂРµРІС–СЂРєРѕСЋ РїСЂР°РІРёР» РїР»Р°РЅСѓРІР°РЅРЅСЏ.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·РјС–РЅРё.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїСЂР°С†С–РІРЅРёРєР°.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignEmployeeDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignEmployeeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РїСЂРёР·РЅР°С‡РµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedEmployeeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РќРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—РјС–РЅСѓ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "РџСЂР°С†С–РІРЅРёРє СѓР¶Рµ РїСЂРёР·РЅР°С‡РµРЅРёР№ РЅР° Р·РјС–РЅСѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РљРѕРЅС„Р»С–РєС‚ РіСЂР°С„С–РєР°, РЅРµРґРѕСЃС‚Р°С‚РЅС–Р№ РІС–РґРїРѕС‡РёРЅРѕРє, РЅРµРґРѕСЃС‚СѓРїРЅС–СЃС‚СЊ, РїРµСЂРµРІРёС‰РµРЅРЅСЏ РіРѕРґРёРЅ Р°Р±Рѕ Р·РјС–РЅР° СѓРєРѕРјРїР»РµРєС‚РѕРІР°РЅР°.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts/{id}/assignments/{employeeId}": {
+      "delete": {
+        "tags": [
+          "Shifts"
+        ],
+        "summary": "Р—РЅС–РјР°С” РїСЂР°С†С–РІРЅРёРєР° Р·С– Р·РјС–РЅРё.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·РјС–РЅРё.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїСЂР°С†С–РІРЅРёРєР°.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "РџСЂРёР·РЅР°С‡РµРЅРЅСЏ РІРёРґР°Р»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "403": {
+            "description": "РќРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "РџСЂРёР·РЅР°С‡РµРЅРЅСЏ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/swap-requests": {
+      "get": {
+        "tags": [
+          "SwapRequests"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” Р·Р°РїРёС‚Рё РЅР° РѕР±РјС–РЅ Р°Р±Рѕ РїРµСЂРµРґР°С‡Сѓ Р·РјС–РЅ.",
+        "parameters": [
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SwapRequestStatus"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "maximum": 100000,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "pattern": "^(asc|desc)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РЎС‚РѕСЂС–РЅРєСѓ СЃС„РѕСЂРјРѕРІР°РЅРѕ. РџСЂР°С†С–РІРЅРёРє Р±Р°С‡РёС‚СЊ Р»РёС€Рµ Р·Р°РїРёС‚Рё Р·Р° СЃРІРѕС”СЋ СѓС‡Р°СЃС‚СЋ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfSwapRequestDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РќРµРєРѕСЂРµРєС‚РЅС– РїР°СЂР°РјРµС‚СЂРё Р·Р°РїРёС‚Сѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SwapRequests"
+        ],
+        "summary": "РџРѕРґР°С” Р·Р°РїРёС‚ РЅР° РїРµСЂРµРґР°С‡Сѓ Р°Р±Рѕ РѕР±РјС–РЅ РІР»Р°СЃРЅРѕС— Р·РјС–РЅРё.",
+        "requestBody": {
+          "description": "РўРёРї Р·Р°РїРёС‚Сѓ, Р·РјС–РЅР°, РїСЂР°С†С–РІРЅРёРє-РѕС‚СЂРёРјСѓРІР°С‡ С– Р·СѓСЃС‚СЂС–С‡РЅР° Р·РјС–РЅР° РґР»СЏ РѕР±РјС–РЅСѓ.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSwapRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSwapRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Р—Р°РїРёС‚ СЃС‚РІРѕСЂРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Р”Р»СЏ Р·РјС–РЅРё РІР¶Рµ С” Р·Р°РїРёС‚, С‰Рѕ РѕС‡С–РєСѓС” СЂРѕР·РіР»СЏРґСѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РљРѕСЂРёСЃС‚СѓРІР°С‡ РЅРµ РїСЂРёР·РЅР°С‡РµРЅРёР№ РЅР° Р·РјС–РЅСѓ Р°Р±Рѕ РѕС‚СЂРёРјСѓРІР°С‡ РЅРµРєРѕСЂРµРєС‚РЅРёР№.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/swap-requests/{id}": {
+      "get": {
+        "tags": [
+          "SwapRequests"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” Р·Р°РїРёС‚ Р·Р° С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂРѕРј.",
+        "operationId": "GetSwapRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·Р°РїРёС‚Сѓ.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р—Р°РїРёС‚ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—Р°РїРёС‚ РЅРµ Р·РЅР°Р№РґРµРЅРѕ Р°Р±Рѕ РІС–РЅ РЅРµ СЃС‚РѕСЃСѓС”С‚СЊСЃСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡Р°.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/swap-requests/{id}/approve": {
+      "post": {
+        "tags": [
+          "SwapRequests"
+        ],
+        "summary": "РџРѕРіРѕРґР¶СѓС” Р·Р°РїРёС‚ С– РїРµСЂРµРїСЂРёР·РЅР°С‡Р°С” Р·РјС–РЅРё РІ РѕРґРЅС–Р№ С‚СЂР°РЅР·Р°РєС†С–С—.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·Р°РїРёС‚Сѓ.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РџРѕРіРѕРґР¶СѓРІР°С‚Рё Р·Р°РїРёС‚Рё РјРѕР¶Рµ Р»РёС€Рµ РјРµРЅРµРґР¶РµСЂ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Р—Р°РїРёС‚ РїРѕРіРѕРґР¶РµРЅРѕ, РіСЂР°С„С–Рє РѕРЅРѕРІР»РµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwapRequestDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Р—Р°РїРёС‚ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Р—Р°РїРёС‚ СѓР¶Рµ СЂРѕР·РіР»СЏРЅСѓС‚Рѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РџРµСЂРµРїСЂРёР·РЅР°С‡РµРЅРЅСЏ РїРѕСЂСѓС€СѓС” РїСЂР°РІРёР»Р° РїР»Р°РЅСѓРІР°РЅРЅСЏ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/unavailabilities": {
+      "get": {
+        "tags": [
+          "Unavailabilities"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РїРµСЂС–РѕРґРё РЅРµРґРѕСЃС‚СѓРїРЅРѕСЃС‚С–. РџСЂР°С†С–РІРЅРёРє Р±Р°С‡РёС‚СЊ Р»РёС€Рµ РІР»Р°СЃРЅС–, РјРµРЅРµРґР¶РµСЂ вЂ“ СѓСЃС–.",
+        "parameters": [
+          {
+            "name": "EmployeeId",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "maximum": 100000,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SortDirection",
+            "in": "query",
+            "schema": {
+              "pattern": "^(asc|desc)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РЎРїСЂРѕР±Р° РїРµСЂРµРіР»СЏРЅСѓС‚Рё РЅРµРґРѕСЃС‚СѓРїРЅС–СЃС‚СЊ С–РЅС€РѕРіРѕ РїСЂР°С†С–РІРЅРёРєР°.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РЎС‚РѕСЂС–РЅРєСѓ СЃС„РѕСЂРјРѕРІР°РЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfUnavailabilityDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РќРµРєРѕСЂРµРєС‚РЅС– РїР°СЂР°РјРµС‚СЂРё Р·Р°РїРёС‚Сѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Unavailabilities"
+        ],
+        "summary": "Р”РѕРґР°С” РїРµСЂС–РѕРґ, РєРѕР»Рё РїСЂР°С†С–РІРЅРёРє РЅРµ РјРѕР¶Рµ РїСЂР°С†СЋРІР°С‚Рё.",
+        "requestBody": {
+          "description": "РџРѕС‡Р°С‚РѕРє, РєС–РЅРµС†СЊ С– РїСЂРёС‡РёРЅР°; EmployeeId РІРєР°Р·СѓС” Р»РёС€Рµ РјРµРЅРµРґР¶РµСЂ.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUnavailabilityDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUnavailabilityDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РџСЂР°С†С–РІРЅРёРє РЅР°РјР°РіР°С”С‚СЊСЃСЏ РґРѕРґР°С‚Рё РїРµСЂС–РѕРґ С–РЅС€С–Р№ РѕСЃРѕР±С–.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "РџРµСЂС–РѕРґ СЃС‚РІРѕСЂРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailabilityDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "РџРѕРјРёР»РєР° РІР°Р»С–РґР°С†С–С—.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "РџРµСЂС–РѕРґ РїРµСЂРµС‚РёРЅР°С”С‚СЊСЃСЏ Р· С–СЃРЅСѓСЋС‡РёРј.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "РџСЂР°С†С–РІРЅРёРєР° РЅРµ С–СЃРЅСѓС”.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/unavailabilities/{id}": {
+      "get": {
+        "tags": [
+          "Unavailabilities"
+        ],
+        "summary": "РџРѕРІРµСЂС‚Р°С” РїРµСЂС–РѕРґ РЅРµРґРѕСЃС‚СѓРїРЅРѕСЃС‚С– Р·Р° С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂРѕРј.",
+        "operationId": "GetUnavailability",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїРµСЂС–РѕРґСѓ.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РџРµСЂС–РѕРґ РЅР°Р»РµР¶РёС‚СЊ С–РЅС€РѕРјСѓ РїСЂР°С†С–РІРЅРёРєСѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "РџРµСЂС–РѕРґ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailabilityDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "РџРµСЂС–РѕРґ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Unavailabilities"
+        ],
+        "summary": "Р’РёРґР°Р»СЏС” РїРµСЂС–РѕРґ РЅРµРґРѕСЃС‚СѓРїРЅРѕСЃС‚С–. Р”РѕР·РІРѕР»РµРЅРѕ РІР»Р°СЃРЅРёРєСѓ Р°Р±Рѕ РјРµРЅРµРґР¶РµСЂСѓ.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Р†РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїРµСЂС–РѕРґСѓ.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "РџРµСЂС–РѕРґ РЅР°Р»РµР¶РёС‚СЊ С–РЅС€РѕРјСѓ РїСЂР°С†С–РІРЅРёРєСѓ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "РџРµСЂС–РѕРґ РІРёРґР°Р»РµРЅРѕ.",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "404": {
+            "description": "РџРµСЂС–РѕРґ РЅРµ Р·РЅР°Р№РґРµРЅРѕ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssignedEmployeeDto": {
+        "required": [
+          "employeeId",
+          "personnelNumber",
+          "fullName",
+          "assignedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "personnelNumber": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "assignedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AssignEmployeeDto": {
+        "required": [
+          "employeeId"
+        ],
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CreateEmployeeDto": {
+        "required": [
+          "personnelNumber",
+          "fullName",
+          "email",
+          "roleId",
+          "hourlyRate",
+          "maxWeeklyHours"
+        ],
+        "type": "object",
+        "properties": {
+          "personnelNumber": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "hourlyRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "maxWeeklyHours": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "CreateShiftDto": {
+        "required": [
+          "workZoneId",
+          "shiftTypeId",
+          "startsAt",
+          "requiredEmployees",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "workZoneId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shiftTypeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requiredEmployees": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          }
+        }
+      },
+      "CreateSwapRequestDto": {
+        "required": [
+          "type",
+          "shiftId",
+          "toEmployeeId",
+          "counterShiftId",
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SwapRequestType"
+          },
+          "shiftId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "toEmployeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "counterShiftId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CreateUnavailabilityDto": {
+        "required": [
+          "employeeId",
+          "startsAt",
+          "endsAt",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "EmployeeDto": {
+        "required": [
+          "id",
+          "personnelNumber",
+          "fullName",
+          "email",
+          "roleId",
+          "roleName",
+          "hourlyRate",
+          "maxWeeklyHours",
+          "isActive"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "personnelNumber": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "hourlyRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "maxWeeklyHours": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PagedResponseOfEmployeeDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmployeeDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalPages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PagedResponseOfShiftDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShiftDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalPages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PagedResponseOfSwapRequestDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SwapRequestDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalPages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PagedResponseOfUnavailabilityDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnavailabilityDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalPages": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RoleDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ScheduleItemDto": {
+        "required": [
+          "shiftId",
+          "workZoneName",
+          "shiftTypeName",
+          "startsAt",
+          "endsAt",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "shiftId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "workZoneName": {
+            "type": "string"
+          },
+          "shiftTypeName": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          }
+        }
+      },
+      "ShiftDetailsDto": {
+        "required": [
+          "id",
+          "workZoneId",
+          "workZoneName",
+          "shiftTypeId",
+          "shiftTypeName",
+          "startsAt",
+          "endsAt",
+          "requiredEmployees",
+          "status",
+          "assignments",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "workZoneId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "workZoneName": {
+            "type": "string"
+          },
+          "shiftTypeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shiftTypeName": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requiredEmployees": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          },
+          "assignments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignedEmployeeDto"
+            }
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "ShiftDto": {
+        "required": [
+          "id",
+          "workZoneId",
+          "workZoneName",
+          "shiftTypeId",
+          "shiftTypeName",
+          "startsAt",
+          "endsAt",
+          "requiredEmployees",
+          "assignedEmployees",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "workZoneId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "workZoneName": {
+            "type": "string"
+          },
+          "shiftTypeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shiftTypeName": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requiredEmployees": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "assignedEmployees": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          }
+        }
+      },
+      "ShiftStatus": {
+        "type": "integer"
+      },
+      "ShiftTypeDto": {
+        "required": [
+          "id",
+          "name",
+          "startTime",
+          "durationHours"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "durationHours": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "SwapRequestDto": {
+        "required": [
+          "id",
+          "type",
+          "status",
+          "shiftId",
+          "shiftStartsAt",
+          "fromEmployeeId",
+          "fromEmployeeName",
+          "toEmployeeId",
+          "toEmployeeName",
+          "counterShiftId",
+          "comment",
+          "createdAt",
+          "decidedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SwapRequestType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SwapRequestStatus"
+          },
+          "shiftId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shiftStartsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fromEmployeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fromEmployeeName": {
+            "type": "string"
+          },
+          "toEmployeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "toEmployeeName": {
+            "type": "string"
+          },
+          "counterShiftId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decidedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "SwapRequestStatus": {
+        "type": "integer"
+      },
+      "SwapRequestType": {
+        "type": "integer"
+      },
+      "UnavailabilityDto": {
+        "required": [
+          "id",
+          "employeeId",
+          "employeeName",
+          "startsAt",
+          "endsAt",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "employeeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "employeeName": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateEmployeeDto": {
+        "required": [
+          "fullName",
+          "email",
+          "roleId",
+          "hourlyRate",
+          "maxWeeklyHours",
+          "isActive"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "hourlyRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "maxWeeklyHours": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UpdateShiftDto": {
+        "required": [
+          "workZoneId",
+          "shiftTypeId",
+          "startsAt",
+          "requiredEmployees",
+          "status",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "workZoneId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "shiftTypeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requiredEmployees": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "ValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "WorkZoneDto": {
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2": {
+        "type": "oauth2",
+        "description": "OpenID Connect (Keycloak), Authorization Code + PKCE",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "http://localhost:8080/realms/shift-planner/protocol/openid-connect/auth",
+            "tokenUrl": "http://localhost:8080/realms/shift-planner/protocol/openid-connect/token",
+            "scopes": {
+              "openid": "Р†РґРµРЅС‚РёС„С–РєР°С†С–СЏ РєРѕСЂРёСЃС‚СѓРІР°С‡Р°",
+              "profile": "РџСЂРѕС„С–Р»СЊ",
+              "email": "Email"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2": [
+        "openid",
+        "profile",
+        "email"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Employees"
+    },
+    {
+      "name": "Me"
+    },
+    {
+      "name": "Reference"
+    },
+    {
+      "name": "Shifts"
+    },
+    {
+      "name": "SwapRequests"
+    },
+    {
+      "name": "Unavailabilities"
+    }
+  ]
+}

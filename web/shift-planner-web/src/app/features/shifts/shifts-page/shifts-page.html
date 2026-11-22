@@ -1,0 +1,93 @@
+<section class="page">
+  <div class="page-header">
+    <h1>Графік змін</h1>
+    @if (canManage()) {
+      <a class="button" routerLink="/shifts/new">Створити зміну</a>
+    }
+  </div>
+
+  <form class="filters" role="search" aria-label="Фільтри змін" (submit)="$event.preventDefault()">
+    <label>
+      Робоча зона
+      <select [value]="zoneId() ?? ''" (change)="setZone($any($event.target).value)">
+        <option value="">Усі зони</option>
+        @for (zone of zones(); track zone.id) {
+          <option [value]="zone.id">{{ zone.name }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Статус
+      <select [value]="status() ?? ''" (change)="setStatus($any($event.target).value)">
+        <option value="">Усі статуси</option>
+        @for (item of statuses; track item) {
+          <option [value]="item">{{ item | shiftStatus }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Починаючи з
+      <input type="date" [value]="from() ?? ''" (change)="setFrom($any($event.target).value)" />
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" [checked]="onlyUnderstaffed()" (change)="setUnderstaffed($any($event.target).checked)" />
+      Лише незакриті зміни
+    </label>
+  </form>
+
+  @if (notice(); as n) {
+    <p class="notice" [class.error]="n.kind === 'error'" role="status">{{ n.text }}</p>
+  }
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-state-panel state="loading" message="Завантаження змін…" />
+  } @else if (s.status === 'error') {
+    <app-state-panel state="error" [message]="s.message" (retry)="reload()" />
+  } @else if (s.data.items.length === 0) {
+    <app-state-panel state="empty" message="Змін за вибраними умовами немає." />
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Початок</th>
+            <th scope="col">Кінець</th>
+            <th scope="col">Зона</th>
+            <th scope="col">Тип</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Працівники</th>
+            <th scope="col"><span class="visually-hidden">Дії</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (shift of s.data.items; track shift.id) {
+            <tr appUnderstaffed [assigned]="shift.assignedEmployees" [required]="shift.requiredEmployees">
+              <td>{{ shift.startsAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+              <td>{{ shift.endsAt | date: 'HH:mm' }}</td>
+              <td>{{ shift.workZoneName }}</td>
+              <td>{{ shift.shiftTypeName }}</td>
+              <td><span class="badge" [class]="shift.status">{{ shift.status | shiftStatus }}</span></td>
+              <td>{{ shift.assignedEmployees }} / {{ shift.requiredEmployees }}</td>
+              <td>
+                <div class="actions">
+                  <a [routerLink]="['/shifts', shift.id]">Деталі</a>
+                  @if (canManage()) {
+                    <a [routerLink]="['/shifts', shift.id, 'edit']">Редагувати</a>
+                    <button type="button" class="link danger" (click)="delete(shift)">Видалити</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Сторінки">
+      <button type="button" class="button secondary" [disabled]="s.data.page <= 1" (click)="page.set(s.data.page - 1)">Назад</button>
+      <span>Сторінка {{ s.data.page }} з {{ s.data.totalPages }} · усього {{ s.data.totalCount }}</span>
+      <button type="button" class="button secondary" [disabled]="s.data.page >= s.data.totalPages" (click)="page.set(s.data.page + 1)">Далі</button>
+    </nav>
+  }
+</section>

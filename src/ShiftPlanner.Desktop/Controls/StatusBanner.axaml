@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:ShiftPlanner.Desktop.Controls"
+             x:Class="ShiftPlanner.Desktop.Controls.StatusBanner"
+             x:DataType="controls:StatusBanner"
+             x:Name="Root">
+  <Border Classes="banner"
+          IsVisible="{Binding #Root.Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Text="{Binding #Root.Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="Закрити" Command="{Binding #Root.DismissCommand}" />
+    </Grid>
+  </Border>
+</UserControl>

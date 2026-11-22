@@ -1,0 +1,30 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ShiftPlanner.Desktop.ViewModels"
+             xmlns:views="using:ShiftPlanner.Desktop.Views"
+             x:Class="ShiftPlanner.Desktop.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#1F5FAE" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#174A88" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#C62828" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#5F6B7A" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#F6F8FB" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#D5DBE3" />
+  </Application.Resources>
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:EmployeesViewModel">
+      <views:EmployeesView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ShiftsViewModel">
+      <views:ShiftsView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="/Resources/Styles.axaml" />
+  </Application.Styles>
+</Application>

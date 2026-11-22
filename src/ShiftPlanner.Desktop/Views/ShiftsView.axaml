@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ShiftPlanner.Desktop.ViewModels"
+             xmlns:svc="using:ShiftPlanner.Desktop.Services"
+             xmlns:conv="using:ShiftPlanner.Desktop.Converters"
+             xmlns:controls="using:ShiftPlanner.Desktop.Controls"
+             x:Class="ShiftPlanner.Desktop.Views.ShiftsView"
+             x:DataType="vm:ShiftsViewModel">
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="F5" Command="{Binding LoadCommand}" />
+    <KeyBinding Gesture="Alt+Left" Command="{Binding PreviousWeekCommand}" />
+    <KeyBinding Gesture="Alt+Right" Command="{Binding NextWeekCommand}" />
+  </UserControl.KeyBindings>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*" ColumnDefinitions="*,300" RowSpacing="10" ColumnSpacing="16">
+    <Grid Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto,Auto,*,220,Auto" ColumnSpacing="10">
+      <Button Content="◀ Попередній" Command="{Binding PreviousWeekCommand}" />
+      <TextBlock Grid.Column="1" Text="{Binding WeekTitle}" FontWeight="SemiBold" VerticalAlignment="Center" MinWidth="190" TextAlignment="Center" />
+      <Button Grid.Column="2" Content="Наступний ▶" Command="{Binding NextWeekCommand}" />
+      <ComboBox Grid.Column="4" ItemsSource="{Binding Zones}" SelectedItem="{Binding SelectedZone}" HorizontalAlignment="Stretch">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="svc:WorkZoneDto">
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button Grid.Column="5" Content="Оновити (F5)" Command="{Binding LoadCommand}" />
+    </Grid>
+
+    <controls:StatusBanner Grid.Row="1" Grid.ColumnSpan="2" Message="{Binding ErrorMessage}" DismissCommand="{Binding ClearErrorCommand}" />
+
+    <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+    <DataGrid Grid.Row="3"
+              ItemsSource="{Binding Shifts}"
+              SelectedItem="{Binding SelectedShift}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Початок" Binding="{Binding StartsAt, StringFormat={}{0:ddd dd.MM HH:mm}}" Width="150" />
+        <DataGridTextColumn Header="Кінець" Binding="{Binding EndsAt, StringFormat={}{0:HH:mm}}" Width="95" />
+        <DataGridTextColumn Header="Зона" Binding="{Binding WorkZoneName}" Width="*" MinWidth="130" />
+        <DataGridTextColumn Header="Тип" Binding="{Binding ShiftTypeName}" Width="100" />
+        <DataGridTemplateColumn Header="Працівники" Width="120">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="svc:ShiftDto">
+              <TextBlock VerticalAlignment="Center" Margin="8,0">
+                <TextBlock.Text>
+                  <MultiBinding StringFormat="{}{0} / {1}">
+                    <Binding Path="AssignedEmployees" />
+                    <Binding Path="RequiredEmployees" />
+                  </MultiBinding>
+                </TextBlock.Text>
+              </TextBlock>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Статус" Width="135">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="svc:ShiftDto">
+              <TextBlock Text="{Binding Status, Converter={x:Static conv:ShiftStatusConverter.Instance}}"
+                         Foreground="{Binding Status, Converter={x:Static conv:ShiftStatusConverter.Instance}}"
+                         FontWeight="SemiBold" VerticalAlignment="Center" Margin="8,0" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Row="3" Grid.Column="1" Classes="card">
+      <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+        <TextBlock Text="Призначені працівники" FontWeight="SemiBold" FontSize="16" />
+        <TextBlock Grid.Row="1" Classes="caption" TextWrapping="Wrap"
+                   Text="{Binding SelectedShift.WorkZoneName, FallbackValue='Оберіть зміну в таблиці', StringFormat='Зона: {0}'}" />
+        <ListBox Grid.Row="2" ItemsSource="{Binding Assignments}" SelectedItem="{Binding SelectedAssignment}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="svc:AssignmentDto">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding FullName}" />
+                <TextBlock Classes="caption" FontSize="12" Text="{Binding PersonnelNumber}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Grid.Row="3" Classes="danger" Content="Зняти зі зміни" Command="{Binding RemoveAssignmentCommand}" HorizontalAlignment="Stretch" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

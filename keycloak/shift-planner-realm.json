@@ -1,0 +1,101 @@
+{
+  "realm": "shift-planner",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Адміністратор системи" },
+      { "name": "manager", "description": "Менеджер графіка" },
+      { "name": "employee", "description": "Працівник" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "shift-planner-spa",
+      "name": "Shift Planner SPA",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://localhost:5080/scalar/*",
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": ["http://localhost:4200", "http://localhost:5080"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "shift-planner-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@shift.local",
+      "firstName": "Адміністратор",
+      "lastName": "Системи",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Passw0rd!", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "vasyl.kravets",
+      "email": "vasyl.kravets@shift.local",
+      "firstName": "Василь",
+      "lastName": "Кравець",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Passw0rd!", "temporary": false }],
+      "realmRoles": ["manager", "employee"]
+    },
+    {
+      "username": "olena.koval",
+      "email": "olena.koval@shift.local",
+      "firstName": "Олена",
+      "lastName": "Коваль",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Passw0rd!", "temporary": false }],
+      "realmRoles": ["employee"]
+    },
+    {
+      "username": "ihor.melnyk",
+      "email": "ihor.melnyk@shift.local",
+      "firstName": "Ігор",
+      "lastName": "Мельник",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Passw0rd!", "temporary": false }],
+      "realmRoles": ["employee"]
+    }
+  ]
+}

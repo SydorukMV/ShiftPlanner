@@ -1,0 +1,25 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem 1.5rem;
+  max-width: 760px;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form .notice,
+.form .buttons {
+  grid-column: 1 / -1;
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: 0.85rem;
+}
+
+[aria-invalid='true'].ng-touched {
+  border-color: var(--color-danger);
+}

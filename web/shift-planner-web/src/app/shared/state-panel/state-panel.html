@@ -1,0 +1,15 @@
+<div class="panel" [class]="state()" [attr.role]="state() === 'error' ? 'alert' : 'status'">
+  @switch (state()) {
+    @case ('loading') {
+      <span class="spinner" aria-hidden="true"></span>
+      <span>{{ message() || 'Завантаження…' }}</span>
+    }
+    @case ('empty') {
+      <span>{{ message() || 'Даних не знайдено.' }}</span>
+    }
+    @case ('error') {
+      <span>{{ message() || 'Не вдалося завантажити дані.' }}</span>
+      <button type="button" class="button secondary" (click)="retry.emit()">Повторити</button>
+    }
+  }
+</div>

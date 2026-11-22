@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ShiftPlanner.Desktop.ViewModels"
+             xmlns:svc="using:ShiftPlanner.Desktop.Services"
+             xmlns:controls="using:ShiftPlanner.Desktop.Controls"
+             x:Class="ShiftPlanner.Desktop.Views.EmployeesView"
+             x:DataType="vm:EmployeesViewModel">
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="F5" Command="{Binding LoadCommand}" />
+    <KeyBinding Gesture="Ctrl+N" Command="{Binding AddCommand}" />
+    <KeyBinding Gesture="Ctrl+E" Command="{Binding EditCommand}" />
+    <KeyBinding Gesture="Delete" Command="{Binding DeleteCommand}" />
+  </UserControl.KeyBindings>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" ColumnDefinitions="*,300" RowSpacing="10" ColumnSpacing="16">
+    <Grid Grid.ColumnSpan="2" ColumnDefinitions="*,190,Auto" ColumnSpacing="10">
+      <TextBox Text="{Binding SearchText}" PlaceholderText="Пошук за ПІБ або таб. №" MinWidth="180" />
+      <ComboBox Grid.Column="1" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SortOption}" HorizontalAlignment="Stretch" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+        <Button Classes="primary" Content="Додати" ToolTip.Tip="Ctrl+N" Command="{Binding AddCommand}" />
+        <Button Content="Редагувати" ToolTip.Tip="Ctrl+E" Command="{Binding EditCommand}" />
+        <Button Classes="danger" Content="Видалити" ToolTip.Tip="Delete" Command="{Binding DeleteCommand}" />
+        <Button Content="Оновити" ToolTip.Tip="F5" Command="{Binding LoadCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <controls:StatusBanner Grid.Row="1" Grid.ColumnSpan="2" Message="{Binding ErrorMessage}" DismissCommand="{Binding ClearErrorCommand}" />
+
+    <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+    <Panel Grid.Row="3">
+      <DataGrid ItemsSource="{Binding Employees}"
+                SelectedItem="{Binding SelectedEmployee}"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                CanUserSortColumns="False"
+                GridLinesVisibility="Horizontal">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Таб. №" Binding="{Binding PersonnelNumber}" Width="80" />
+          <DataGridTextColumn Header="ПІБ" Binding="{Binding FullName}" Width="*" MinWidth="190" />
+          <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="175" />
+          <DataGridTextColumn Header="Ставка, грн/год" Binding="{Binding HourlyRate, StringFormat={}{0:N2}}" Width="135" />
+          <DataGridTextColumn Header="Ліміт, год" Binding="{Binding MaxWeeklyHours}" Width="95" />
+          <DataGridTemplateColumn Header="Статус" Width="115">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeItemViewModel">
+                <Border Classes="badge" Classes.inactive="{Binding !IsActive}" VerticalAlignment="Center" Margin="6,0">
+                  <TextBlock Text="{Binding StatusText}" />
+                </Border>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock Classes="caption" Text="Працівників за вибраними умовами не знайдено." IsVisible="{Binding IsEmpty}"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Panel>
+
+    <Border Grid.Row="3" Grid.Column="1" Classes="card">
+      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="8">
+        <TextBlock Text="{Binding SelectedEmployee.FullName, FallbackValue='Оберіть працівника'}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1" Classes="caption" Text="{Binding SelectedEmployee.Email, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Row="2" Text="Періоди недоступності" FontWeight="SemiBold" Margin="0,8,0,0" />
+        <TextBlock Grid.Row="3" Classes="caption" Text="Періодів недоступності немає." IsVisible="{Binding !Unavailabilities.Count}" Margin="0,4" />
+        <ListBox Grid.Row="3" ItemsSource="{Binding Unavailabilities}" SelectedItem="{Binding SelectedUnavailability}" IsVisible="{Binding Unavailabilities.Count}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="svc:UnavailabilityDto">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Reason}" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" FontSize="12">
+                  <TextBlock.Text>
+                    <MultiBinding StringFormat="{}{0:dd.MM.yyyy HH:mm} – {1:dd.MM.yyyy HH:mm}">
+                      <Binding Path="StartsAt" />
+                      <Binding Path="EndsAt" />
+                    </MultiBinding>
+                  </TextBlock.Text>
+                </TextBlock>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Grid.Row="4" Classes="danger" Content="Видалити період" Command="{Binding DeleteUnavailabilityCommand}" HorizontalAlignment="Stretch" />
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Classes="caption" Text="{Binding StatusMessage}" />
+  </Grid>
+</UserControl>

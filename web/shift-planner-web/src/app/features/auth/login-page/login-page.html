@@ -1,0 +1,10 @@
+<section class="page login">
+  <h1>Вхід до системи планування змін</h1>
+  @if (authService.isAuthenticated()) {
+    <p>Ви увійшли як <strong>{{ authService.user()?.name }}</strong>.</p>
+    <a class="button" routerLink="/shifts">Перейти до графіка</a>
+  } @else {
+    <p>Автентифікація виконується через Keycloak (OpenID Connect, Authorization Code + PKCE).</p>
+    <button type="button" class="button" (click)="login()">Увійти через Keycloak</button>
+  }
+</section>

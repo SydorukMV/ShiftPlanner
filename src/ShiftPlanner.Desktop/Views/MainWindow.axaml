@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ShiftPlanner.Desktop.ViewModels"
+        x:Class="ShiftPlanner.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Shift Planner – планування робочих змін"
+        Width="1180" Height="720"
+        MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*">
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+        <TextBlock Classes="h1" Text="Shift Planner" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <ToggleButton Classes="nav" Content="Працівники" IsChecked="{Binding IsEmployeesPage, Mode=OneWay}" Command="{Binding ShowEmployeesCommand}" HotKey="Ctrl+D1" />
+          <ToggleButton Classes="nav" Content="Зміни" IsChecked="{Binding IsShiftsPage, Mode=OneWay}" Command="{Binding ShowShiftsCommand}" HotKey="Ctrl+D2" />
+        </StackPanel>
+        <TextBlock Grid.Column="2" Classes="caption" Text="Ctrl+1 / Ctrl+2 – перемикання розділів" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" Margin="16" />
+  </Grid>
+</Window>

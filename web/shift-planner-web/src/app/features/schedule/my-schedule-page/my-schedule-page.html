@@ -1,0 +1,37 @@
+<section class="page">
+  <h1>Мій графік на два тижні</h1>
+
+  @let s = state();
+  @if (s.status === 'loading') {
+    <app-state-panel state="loading" message="Завантаження графіка…" />
+  } @else if (s.status === 'error') {
+    <app-state-panel state="error" [message]="s.message" (retry)="reload()" />
+  } @else if (s.items.length === 0) {
+    <app-state-panel state="empty" message="У вибраному періоді змін немає." />
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Дата</th>
+            <th scope="col">Час</th>
+            <th scope="col">Зона</th>
+            <th scope="col">Тип</th>
+            <th scope="col">Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of s.items; track item.shiftId) {
+            <tr>
+              <td>{{ item.startsAt | date: 'dd.MM.yyyy' }}</td>
+              <td>{{ item.startsAt | date: 'HH:mm' }} – {{ item.endsAt | date: 'HH:mm' }}</td>
+              <td>{{ item.workZoneName }}</td>
+              <td>{{ item.shiftTypeName }}</td>
+              <td><span class="badge" [class]="item.status">{{ item.status | shiftStatus }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShiftPlanner.Api/ShiftPlanner.Api.csproj" />
+    <Project Path="src/ShiftPlanner.Data/ShiftPlanner.Data.csproj" />
+    <Project Path="src/ShiftPlanner.Desktop/ShiftPlanner.Desktop.csproj" />
+    <Project Path="src/ShiftPlanner.Lab2/ShiftPlanner.Lab2.csproj" />
+    <Project Path="src/ShiftPlanner.Scaffolded/ShiftPlanner.Scaffolded.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShiftPlanner.Desktop.Tests/ShiftPlanner.Desktop.Tests.csproj" />
+  </Folder>
+</Solution>

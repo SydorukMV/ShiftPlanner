@@ -1,0 +1,23 @@
+<header class="header">
+  <a class="brand" routerLink="/shifts">Shift Planner</a>
+
+  @if (authService.isAuthenticated()) {
+    <nav class="nav" aria-label="Головна навігація">
+      <a routerLink="/shifts" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Зміни</a>
+      @if (authService.hasRole('manager', 'admin')) {
+        <a routerLink="/shifts/new" routerLinkActive="active">Нова зміна</a>
+      }
+      @if (authService.hasRole('employee')) {
+        <a routerLink="/schedule" routerLinkActive="active">Мій графік</a>
+      }
+    </nav>
+
+    <div class="user">
+      <span class="user-name">{{ authService.user()?.name }}</span>
+      <span class="user-roles">{{ authService.user()?.roles?.join(', ') }}</span>
+      <button type="button" class="button secondary" (click)="authService.logout()">Вийти</button>
+    </div>
+  } @else {
+    <a class="button" routerLink="/login">Увійти</a>
+  }
+</header>

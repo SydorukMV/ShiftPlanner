@@ -1,0 +1,80 @@
+<section class="page">
+  <a [routerLink]="isEdit() ? ['/shifts', shift()!.id] : ['/shifts']">← Назад</a>
+  <h1>{{ isEdit() ? 'Редагування зміни #' + shift()!.id : 'Нова зміна' }}</h1>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Робоча зона
+      <select formControlName="workZoneId" [attr.aria-invalid]="hasError('workZoneId', 'min')">
+        <option [ngValue]="0" disabled>Оберіть зону</option>
+        @for (zone of zones(); track zone.id) {
+          <option [ngValue]="zone.id">{{ zone.name }}</option>
+        }
+      </select>
+      @if (hasError('workZoneId', 'min')) {
+        <span class="field-error">Оберіть робочу зону.</span>
+      }
+    </label>
+
+    <label>
+      Тип зміни
+      <select formControlName="shiftTypeId" [attr.aria-invalid]="hasError('shiftTypeId', 'min')">
+        <option [ngValue]="0" disabled>Оберіть тип</option>
+        @for (type of shiftTypes(); track type.id) {
+          <option [ngValue]="type.id">{{ type.name }} ({{ type.startTime.slice(0, 5) }}, {{ type.durationHours }} год)</option>
+        }
+      </select>
+      @if (hasError('shiftTypeId', 'min')) {
+        <span class="field-error">Оберіть тип зміни.</span>
+      }
+    </label>
+
+    <label>
+      Початок зміни
+      <input type="datetime-local" formControlName="startsAt" step="3600" [attr.aria-invalid]="form.controls.startsAt.invalid" />
+      @if (hasError('startsAt', 'required')) {
+        <span class="field-error">Вкажіть дату й час початку.</span>
+      }
+      @if (hasError('startsAt', 'onTheHour')) {
+        <span class="field-error">Зміна має починатися на початку години (хвилини 00).</span>
+      }
+      @if (form.controls.startsAt.errors?.['server']; as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </label>
+
+    <label>
+      Потрібно працівників
+      <input type="number" formControlName="requiredEmployees" min="1" max="20" [attr.aria-invalid]="form.controls.requiredEmployees.invalid" />
+      @if (hasError('requiredEmployees', 'required')) {
+        <span class="field-error">Вкажіть кількість працівників.</span>
+      }
+      @if (hasError('requiredEmployees', 'min') || hasError('requiredEmployees', 'max')) {
+        <span class="field-error">Кількість має бути від 1 до 20.</span>
+      }
+      @if (form.controls.requiredEmployees.errors?.['server']; as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </label>
+
+    <label>
+      Статус
+      <select formControlName="status">
+        @for (status of statuses; track status) {
+          <option [ngValue]="status">{{ status | shiftStatus }}</option>
+        }
+      </select>
+    </label>
+
+    @if (serverError()) {
+      <p class="notice error" role="alert">{{ serverError() }}</p>
+    }
+
+    <div class="buttons">
+      <button type="submit" class="button" [disabled]="saving()">
+        {{ saving() ? 'Збереження…' : 'Зберегти' }}
+      </button>
+      <a class="button secondary" [routerLink]="isEdit() ? ['/shifts', shift()!.id] : ['/shifts']">Скасувати</a>
+    </div>
+  </form>
+</section>
